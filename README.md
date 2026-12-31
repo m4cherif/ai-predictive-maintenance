@@ -69,17 +69,23 @@ limited inspection capacity.
 
 ## Architecture
 
+**Training and evaluation**
+
 ```mermaid
 flowchart LR
-    NASA[NASA C-MAPSS archive] -->|SHA-256 check| Prep[Validate and cache]
-    Prep --> CV[Grouped cross-validation]
+    NASA[NASA archive] -->|checksum| Prep[Validate]
+    Prep --> CV[Cross-validate]
     CV --> Select[Select model]
-    Select --> Train[Final training]
-    Train --> Store[(Artifacts and manifest)]
-    Truth[Test ground truth] --> Eval[Test evaluation]
-    Train --> Eval
-    Eval --> Store
-    Store --> Service[FleetService]
+    Select --> Train[Train]
+    Train --> Eval[Evaluate]
+    Truth[Test ground truth] --> Eval
+```
+
+**Serving**
+
+```mermaid
+flowchart LR
+    Store[(Artifacts)] --> Service[FleetService]
     Service --> API[FastAPI]
     API --> UI[React dashboard]
     API -->|export| JSON[Precomputed JSON]
