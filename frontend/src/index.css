@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --plane: #f3f5f8;
+  --surface: #ffffff;
+  --raised: #f7f9fb;
+  --ink: #14213a;
+  --muted: #526079;
+  --line: #dde3eb;
+  --axis: #b9c3d1;
+  --accent: #1b5fae;
+  --accent-soft: #e4eefa;
+  --nav: #0f1d33;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #6a4ce2;
+  --neg: #257de0;
+  --pos: #ec4647;
+  --critical: #c92f30;
+  --high: #e2703a;
+  --medium: #d99a0b;
+  --low: #0a8f1e;
+  --warn-bg: #fff5e0;
+  --warn-ink: #6b4700;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --plane: #0a1220;
+  --surface: #101b2d;
+  --raised: #16243a;
+  --ink: #e8edf5;
+  --muted: #a3b0c4;
+  --line: #24344d;
+  --axis: #3d506d;
+  --accent: #7db4f5;
+  --accent-soft: #1a3152;
+  --nav: #0c1626;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #9887ef;
+  --neg: #338ced;
+  --pos: #eb6263;
+  --critical: #ec5b5c;
+  --high: #f18a59;
+  --medium: #fbb315;
+  --low: #35bf4b;
+  --warn-bg: #33270b;
+  --warn-ink: #ffdc93;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-nav: var(--nav);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+}
+
+@layer base {
+  body {
+    background: var(--plane);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  /* Let grid children shrink, so wide tables scroll inside their own region. */
+  .grid > * {
+    min-width: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .control {
+    height: 38px;
+    border: 1px solid var(--axis);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 0 10px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    border: 1px solid var(--axis);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--raised);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: #1b5fae;
+    border-color: #1b5fae;
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #174f92;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .data-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1px solid var(--axis);
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+  .data-table td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 12px;
+  }
+  .data-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .data-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-doc p,
+  .prose-doc ul,
+  .prose-doc ol {
+    max-width: 72ch;
+    margin-top: 10px;
+  }
+  .prose-doc ul {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  .prose-doc ol {
+    list-style: decimal;
+    padding-left: 20px;
+  }
+  .prose-doc li {
+    margin-top: 4px;
+  }
+  .prose-doc code,
+  .code {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 13px;
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.recharts-wrapper *:focus {
+  outline: none;
+}
+.recharts-surface:focus-visible {
+  outline: 2px solid var(--accent) !important;
+}

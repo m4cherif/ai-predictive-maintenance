@@ -1,0 +1,31 @@
+# Tiny configuration for tests and CI. Runs on SYNTHETIC fixtures, never on NASA data.
+name: ci
+seed: 7
+threads: 2
+paths:
+  raw_dir: data/raw-synthetic
+  processed_dir: data/processed-synthetic
+  artifacts_dir: artifacts/ci
+  reports_dir: artifacts/ci/reports
+data:
+  source: synthetic
+target:
+  rul_cap: 60
+  train_uncapped_ablation: false
+split:
+  cv_folds: 2
+  early_stopping_share: 0.25
+  endpoints_per_engine: 3
+  min_observed_cycles: 15
+features:
+  window: 8
+  baseline_cycles: 5
+models:
+  random_forest: { n_estimators: 10, max_depth: 6 }
+  xgboost: { n_estimators: 40, learning_rate: 0.2, max_depth: 3, early_stopping_rounds: 10 }
+  lstm: { sequence_length: 10, hidden_size: 8, max_epochs: 2, patience: 2, batch_size: 128 }
+anomaly:
+  reference_cycles: 15
+  n_estimators: 30
+explain:
+  background_rows: 200

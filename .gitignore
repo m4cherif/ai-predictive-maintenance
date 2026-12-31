@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.env
+*.log
+
+# Data and generated artifacts: rebuild with `python -m turbofan_pdm all`
+data/*
+!data/README.md
+artifacts/*
+!artifacts/README.md
+
+# Static demo payload contains NASA-derived sensor histories (licence unspecified)
+frontend/public-static/demo/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-static/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

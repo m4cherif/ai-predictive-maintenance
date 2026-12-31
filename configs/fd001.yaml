@@ -1,0 +1,81 @@
+# Primary configuration: NASA C-MAPSS FD001, tuned for a 4-thread laptop CPU.
+name: fd001
+seed: 42
+threads: 4
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  artifacts_dir: artifacts/fd001
+  reports_dir: reports
+
+data:
+  subset: FD001
+  source: nasa            # nasa | synthetic (synthetic is for tests and CI only)
+  near_constant_share: 0.95
+
+target:
+  rul_cap: 125            # piecewise-linear training target; evaluation is always uncapped
+  train_uncapped_ablation: true
+
+split:
+  cv_folds: 5
+  early_stopping_share: 0.15
+  endpoints_per_engine: 10
+  min_observed_cycles: 30
+
+features:
+  window: 20
+  baseline_cycles: 10
+
+models:
+  ridge:
+    alpha: 10.0
+  random_forest:
+    n_estimators: 200
+    max_depth: 14
+    min_samples_leaf: 5
+    max_features: 0.33
+  xgboost:
+    n_estimators: 800
+    learning_rate: 0.04
+    max_depth: 5
+    min_child_weight: 10
+    subsample: 0.8
+    colsample_bytree: 0.5
+    reg_lambda: 2.0
+    early_stopping_rounds: 40
+  lstm:
+    sequence_length: 30
+    hidden_size: 48
+    dropout: 0.2
+    learning_rate: 0.002
+    batch_size: 256
+    max_epochs: 40
+    patience: 6
+
+anomaly:
+  reference_cycles: 30    # reference population: first N cycles of each training engine
+  smoothing_window: 5
+  calibration_share: 0.2  # training engines held out to calibrate thresholds
+  n_estimators: 200
+  quantiles: [0.9, 0.95, 0.975, 0.99, 0.995]
+  default_quantile: 0.99
+  persistence_window: 5
+  persistence_min: 3
+
+explain:
+  background_rows: 2000
+
+# Every value below is an ILLUSTRATIVE assumption, not an aviation standard.
+maintenance:
+  critical_rul: 20
+  high_rul: 50
+  medium_rul: 90
+  escalate_on_anomaly: true
+  capacity_per_period: 10
+  period_cycles: 10
+  safety_margin_cycles: 5
+  hours_critical: 16
+  hours_high: 10
+  hours_medium: 6

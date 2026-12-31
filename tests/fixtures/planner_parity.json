@@ -1,0 +1,534 @@
+{
+ "engines": [
+  {
+   "engine_id": 1,
+   "predicted_rul": 120.0,
+   "anomaly_persistent": false
+  },
+  {
+   "engine_id": 2,
+   "predicted_rul": 15.0,
+   "anomaly_persistent": false
+  },
+  {
+   "engine_id": 3,
+   "predicted_rul": 45.0,
+   "anomaly_persistent": true
+  },
+  {
+   "engine_id": 4,
+   "predicted_rul": 8.25,
+   "anomaly_persistent": true
+  },
+  {
+   "engine_id": 5,
+   "predicted_rul": 80.0,
+   "anomaly_persistent": true
+  },
+  {
+   "engine_id": 6,
+   "predicted_rul": 80.0,
+   "anomaly_persistent": false
+  },
+  {
+   "engine_id": 7,
+   "predicted_rul": 120.0,
+   "anomaly_persistent": true
+  },
+  {
+   "engine_id": 8,
+   "predicted_rul": 20.0,
+   "anomaly_persistent": false
+  },
+  {
+   "engine_id": 9,
+   "predicted_rul": 24.99,
+   "anomaly_persistent": false
+  }
+ ],
+ "cases": [
+  {
+   "rules": {
+    "critical_rul": 20,
+    "high_rul": 50,
+    "medium_rul": 90,
+    "escalate_on_anomaly": true,
+    "capacity_per_period": 2,
+    "period_cycles": 10,
+    "safety_margin_cycles": 5.0,
+    "hours_critical": 16,
+    "hours_high": 10,
+    "hours_medium": 6
+   },
+   "plan": {
+    "assumptions": {
+     "critical_rul": 20,
+     "high_rul": 50,
+     "medium_rul": 90,
+     "escalate_on_anomaly": true,
+     "capacity_per_period": 2,
+     "period_cycles": 10,
+     "safety_margin_cycles": 5.0,
+     "hours_critical": 16,
+     "hours_high": 10,
+     "hours_medium": 6
+    },
+    "summary": {
+     "band_counts": {
+      "critical": 3,
+      "high": 3,
+      "medium": 2,
+      "low": 1
+     },
+     "queued": 8,
+     "periods": 4,
+     "total_hours": 90,
+     "at_risk": 3
+    },
+    "items": [
+     {
+      "rank": 1,
+      "engine_id": 4,
+      "risk_band": "critical",
+      "predicted_rul": 8.25,
+      "anomaly_persistent": true,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 16,
+      "at_risk": true
+     },
+     {
+      "rank": 2,
+      "engine_id": 2,
+      "risk_band": "critical",
+      "predicted_rul": 15.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 16,
+      "at_risk": false
+     },
+     {
+      "rank": 3,
+      "engine_id": 8,
+      "risk_band": "critical",
+      "predicted_rul": 20.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 2,
+      "due_cycle": 20,
+      "hours": 16,
+      "at_risk": true
+     },
+     {
+      "rank": 4,
+      "engine_id": 9,
+      "risk_band": "high",
+      "predicted_rul": 24.99,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 2,
+      "due_cycle": 20,
+      "hours": 10,
+      "at_risk": true
+     },
+     {
+      "rank": 5,
+      "engine_id": 3,
+      "risk_band": "high",
+      "predicted_rul": 45.0,
+      "anomaly_persistent": true,
+      "escalated": false,
+      "period": 3,
+      "due_cycle": 30,
+      "hours": 10,
+      "at_risk": false
+     },
+     {
+      "rank": 6,
+      "engine_id": 5,
+      "risk_band": "high",
+      "predicted_rul": 80.0,
+      "anomaly_persistent": true,
+      "escalated": true,
+      "period": 3,
+      "due_cycle": 30,
+      "hours": 10,
+      "at_risk": false
+     },
+     {
+      "rank": 7,
+      "engine_id": 6,
+      "risk_band": "medium",
+      "predicted_rul": 80.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 4,
+      "due_cycle": 40,
+      "hours": 6,
+      "at_risk": false
+     },
+     {
+      "rank": 8,
+      "engine_id": 7,
+      "risk_band": "medium",
+      "predicted_rul": 120.0,
+      "anomaly_persistent": true,
+      "escalated": true,
+      "period": 4,
+      "due_cycle": 40,
+      "hours": 6,
+      "at_risk": false
+     }
+    ],
+    "periods": [
+     {
+      "period": 1,
+      "engines": 2,
+      "hours": 32,
+      "at_risk": 1
+     },
+     {
+      "period": 2,
+      "engines": 2,
+      "hours": 26,
+      "at_risk": 2
+     },
+     {
+      "period": 3,
+      "engines": 2,
+      "hours": 20,
+      "at_risk": 0
+     },
+     {
+      "period": 4,
+      "engines": 2,
+      "hours": 12,
+      "at_risk": 0
+     }
+    ]
+   },
+   "csv": "rank,engine_id,risk_band,predicted_rul,anomaly_persistent,escalated,period,due_cycle,hours,at_risk\r\n1,4,critical,8.25,true,false,1,10,16,true\r\n2,2,critical,15.00,false,false,1,10,16,false\r\n3,8,critical,20.00,false,false,2,20,16,true\r\n4,9,high,24.99,false,false,2,20,10,true\r\n5,3,high,45.00,true,false,3,30,10,false\r\n6,5,high,80.00,true,true,3,30,10,false\r\n7,6,medium,80.00,false,false,4,40,6,false\r\n8,7,medium,120.00,true,true,4,40,6,false\r\n"
+  },
+  {
+   "rules": {
+    "critical_rul": 20,
+    "high_rul": 50,
+    "medium_rul": 90,
+    "escalate_on_anomaly": true,
+    "capacity_per_period": 10,
+    "period_cycles": 10,
+    "safety_margin_cycles": 5,
+    "hours_critical": 16,
+    "hours_high": 10,
+    "hours_medium": 6
+   },
+   "plan": {
+    "assumptions": {
+     "critical_rul": 20,
+     "high_rul": 50,
+     "medium_rul": 90,
+     "escalate_on_anomaly": true,
+     "capacity_per_period": 10,
+     "period_cycles": 10,
+     "safety_margin_cycles": 5,
+     "hours_critical": 16,
+     "hours_high": 10,
+     "hours_medium": 6
+    },
+    "summary": {
+     "band_counts": {
+      "critical": 3,
+      "high": 3,
+      "medium": 2,
+      "low": 1
+     },
+     "queued": 8,
+     "periods": 1,
+     "total_hours": 90,
+     "at_risk": 1
+    },
+    "items": [
+     {
+      "rank": 1,
+      "engine_id": 4,
+      "risk_band": "critical",
+      "predicted_rul": 8.25,
+      "anomaly_persistent": true,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 16,
+      "at_risk": true
+     },
+     {
+      "rank": 2,
+      "engine_id": 2,
+      "risk_band": "critical",
+      "predicted_rul": 15.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 16,
+      "at_risk": false
+     },
+     {
+      "rank": 3,
+      "engine_id": 8,
+      "risk_band": "critical",
+      "predicted_rul": 20.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 16,
+      "at_risk": false
+     },
+     {
+      "rank": 4,
+      "engine_id": 9,
+      "risk_band": "high",
+      "predicted_rul": 24.99,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 10,
+      "at_risk": false
+     },
+     {
+      "rank": 5,
+      "engine_id": 3,
+      "risk_band": "high",
+      "predicted_rul": 45.0,
+      "anomaly_persistent": true,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 10,
+      "at_risk": false
+     },
+     {
+      "rank": 6,
+      "engine_id": 5,
+      "risk_band": "high",
+      "predicted_rul": 80.0,
+      "anomaly_persistent": true,
+      "escalated": true,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 10,
+      "at_risk": false
+     },
+     {
+      "rank": 7,
+      "engine_id": 6,
+      "risk_band": "medium",
+      "predicted_rul": 80.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 6,
+      "at_risk": false
+     },
+     {
+      "rank": 8,
+      "engine_id": 7,
+      "risk_band": "medium",
+      "predicted_rul": 120.0,
+      "anomaly_persistent": true,
+      "escalated": true,
+      "period": 1,
+      "due_cycle": 10,
+      "hours": 6,
+      "at_risk": false
+     }
+    ],
+    "periods": [
+     {
+      "period": 1,
+      "engines": 8,
+      "hours": 90,
+      "at_risk": 1
+     }
+    ]
+   },
+   "csv": "rank,engine_id,risk_band,predicted_rul,anomaly_persistent,escalated,period,due_cycle,hours,at_risk\r\n1,4,critical,8.25,true,false,1,10,16,true\r\n2,2,critical,15.00,false,false,1,10,16,false\r\n3,8,critical,20.00,false,false,1,10,16,false\r\n4,9,high,24.99,false,false,1,10,10,false\r\n5,3,high,45.00,true,false,1,10,10,false\r\n6,5,high,80.00,true,true,1,10,10,false\r\n7,6,medium,80.00,false,false,1,10,6,false\r\n8,7,medium,120.00,true,true,1,10,6,false\r\n"
+  },
+  {
+   "rules": {
+    "critical_rul": 20,
+    "high_rul": 50,
+    "medium_rul": 90,
+    "escalate_on_anomaly": false,
+    "capacity_per_period": 1,
+    "period_cycles": 7,
+    "safety_margin_cycles": 5,
+    "hours_critical": 16,
+    "hours_high": 10,
+    "hours_medium": 6
+   },
+   "plan": {
+    "assumptions": {
+     "critical_rul": 20,
+     "high_rul": 50,
+     "medium_rul": 90,
+     "escalate_on_anomaly": false,
+     "capacity_per_period": 1,
+     "period_cycles": 7,
+     "safety_margin_cycles": 5,
+     "hours_critical": 16,
+     "hours_high": 10,
+     "hours_medium": 6
+    },
+    "summary": {
+     "band_counts": {
+      "critical": 3,
+      "high": 2,
+      "medium": 2,
+      "low": 2
+     },
+     "queued": 7,
+     "periods": 7,
+     "total_hours": 80,
+     "at_risk": 4
+    },
+    "items": [
+     {
+      "rank": 1,
+      "engine_id": 4,
+      "risk_band": "critical",
+      "predicted_rul": 8.25,
+      "anomaly_persistent": true,
+      "escalated": false,
+      "period": 1,
+      "due_cycle": 7,
+      "hours": 16,
+      "at_risk": true
+     },
+     {
+      "rank": 2,
+      "engine_id": 2,
+      "risk_band": "critical",
+      "predicted_rul": 15.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 2,
+      "due_cycle": 14,
+      "hours": 16,
+      "at_risk": true
+     },
+     {
+      "rank": 3,
+      "engine_id": 8,
+      "risk_band": "critical",
+      "predicted_rul": 20.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 3,
+      "due_cycle": 21,
+      "hours": 16,
+      "at_risk": true
+     },
+     {
+      "rank": 4,
+      "engine_id": 9,
+      "risk_band": "high",
+      "predicted_rul": 24.99,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 4,
+      "due_cycle": 28,
+      "hours": 10,
+      "at_risk": true
+     },
+     {
+      "rank": 5,
+      "engine_id": 3,
+      "risk_band": "high",
+      "predicted_rul": 45.0,
+      "anomaly_persistent": true,
+      "escalated": false,
+      "period": 5,
+      "due_cycle": 35,
+      "hours": 10,
+      "at_risk": false
+     },
+     {
+      "rank": 6,
+      "engine_id": 5,
+      "risk_band": "medium",
+      "predicted_rul": 80.0,
+      "anomaly_persistent": true,
+      "escalated": false,
+      "period": 6,
+      "due_cycle": 42,
+      "hours": 6,
+      "at_risk": false
+     },
+     {
+      "rank": 7,
+      "engine_id": 6,
+      "risk_band": "medium",
+      "predicted_rul": 80.0,
+      "anomaly_persistent": false,
+      "escalated": false,
+      "period": 7,
+      "due_cycle": 49,
+      "hours": 6,
+      "at_risk": false
+     }
+    ],
+    "periods": [
+     {
+      "period": 1,
+      "engines": 1,
+      "hours": 16,
+      "at_risk": 1
+     },
+     {
+      "period": 2,
+      "engines": 1,
+      "hours": 16,
+      "at_risk": 1
+     },
+     {
+      "period": 3,
+      "engines": 1,
+      "hours": 16,
+      "at_risk": 1
+     },
+     {
+      "period": 4,
+      "engines": 1,
+      "hours": 10,
+      "at_risk": 1
+     },
+     {
+      "period": 5,
+      "engines": 1,
+      "hours": 10,
+      "at_risk": 0
+     },
+     {
+      "period": 6,
+      "engines": 1,
+      "hours": 6,
+      "at_risk": 0
+     },
+     {
+      "period": 7,
+      "engines": 1,
+      "hours": 6,
+      "at_risk": 0
+     }
+    ]
+   },
+   "csv": "rank,engine_id,risk_band,predicted_rul,anomaly_persistent,escalated,period,due_cycle,hours,at_risk\r\n1,4,critical,8.25,true,false,1,7,16,true\r\n2,2,critical,15.00,false,false,2,14,16,true\r\n3,8,critical,20.00,false,false,3,21,16,true\r\n4,9,high,24.99,false,false,4,28,10,true\r\n5,3,high,45.00,true,false,5,35,10,false\r\n6,5,medium,80.00,true,false,6,42,6,false\r\n7,6,medium,80.00,false,false,7,49,6,false\r\n"
+  }
+ ]
+}
